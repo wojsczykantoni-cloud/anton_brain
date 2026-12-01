@@ -7,3 +7,6 @@ data/
 __pycache__/
 Health/trener-raport.md
 Health/Health Dashboard.html
+
+# Zbudowany helper (źródła + build.sh w git; .app budujesz lokalnie)
+scripts/helper/JarvisHelper.app/

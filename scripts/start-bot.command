@@ -1,6 +1,6 @@
 #!/bin/bash
-# Uruchamiany przez launchd (com.antonbrain.telegrambot) przez `open -a Terminal`,
-# bo `ical` w bocie potrzebuje uprawnień Terminala do Kalendarza.
+# Uruchamiany bezpośrednio przez launchd (com.antonbrain.telegrambot), bez okna
+# Terminala. Kalendarz obsługuje scripts/helper/JarvisHelper.app z własną zgodą.
 cd ~/anton_brain || exit 1
 
 export NVM_DIR="$HOME/.nvm"

@@ -7,11 +7,19 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/usr/bin/open</string>
-        <string>-a</string>
-        <string>Terminal</string>
+        <string>/bin/bash</string>
         <string>/Users/antoniwojsczyk/anton_brain/scripts/start-bot.command</string>
     </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/antoniwojsczyk/anton_brain</string>
+
+    <!-- Bot loguje sam do logs/bot.log (z datą, rotacja 1 MB); tu ląduje tylko
+         to, co wymknie się loggerowi (np. stack trace po crashu). -->
+    <key>StandardOutPath</key>
+    <string>/dev/null</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/antoniwojsczyk/anton_brain/logs/launchd-jobs.log</string>
 
     <key>RunAtLoad</key>
     <true/>

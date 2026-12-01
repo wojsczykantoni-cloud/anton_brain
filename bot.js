@@ -6,8 +6,9 @@ const path = require('path');
 const util = require('util');
 const { execFile, execFileSync } = require('child_process');
 const TelegramBot = require('node-telegram-bot-api');
+const helper = require('./scripts/helper/helper');
 
-// Każda linia logu z datą i godziną: na konsolę (okno Terminala) i do
+// Każda linia logu z datą i godziną: na konsolę (launchd) i do
 // logs/bot.log, rotowanego (jedna kopia .1) po przekroczeniu 1 MB.
 const BOT_LOG_PATH = path.join(__dirname, 'logs', 'bot.log');
 const LOG_MAX_BYTES = 1024 * 1024;
@@ -334,48 +335,11 @@ function resolveEventDateTime(text, now = new Date()) {
   };
 }
 
-// Bezpiecznie wywołuje `ical add` - execFile przekazuje argumenty jako
-// tablicę bez powłoki, więc treść od użytkownika nie może wstrzyknąć
-// dodatkowych poleceń ani flag interpretowanych przez shell.
+// Kalendarz obsługuje JarvisHelper.app (EventKit, własna zgoda systemowa), nie
+// `ical` przez Terminal - bot działa pod launchd bez okna Terminala. Argumenty
+// idą tablicą (bez powłoki), więc treść od użytkownika nie wstrzyknie poleceń.
 function icalAdd(title, startExpr) {
-  return new Promise((resolve, reject) => {
-    execFile('ical', ['add', title, '--start', startExpr], (error, stdout, stderr) => {
-      if (error) {
-        const firstLine = (stderr || error.message).split('\n')[0].replace(/^Error:\s*/, '');
-        reject(new Error(firstLine || 'nieznany błąd'));
-        return;
-      }
-      resolve(stdout);
-    });
-  });
-}
-
-// Po utworzeniu wydarzenia doszukuje się go po tytule, żeby potwierdzić
-// dokładny czas rozpoznany przez `ical` (a nie tylko nasze przypuszczenie).
-function findCreatedEvent(title) {
-  return new Promise((resolve) => {
-    execFile(
-      'ical',
-      ['search', title, '--from', 'today', '--to', 'in 90 days', '-o', 'json'],
-      (error, stdout) => {
-        if (error) {
-          resolve(null);
-          return;
-        }
-        try {
-          const events = JSON.parse(stdout);
-          if (!Array.isArray(events) || events.length === 0) {
-            resolve(null);
-            return;
-          }
-          events.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-          resolve(events[0]);
-        } catch {
-          resolve(null);
-        }
-      }
-    );
-  });
+  return helper.call('add', [title, startExpr]);
 }
 
 function formatLocalDateTime(isoUtc) {
@@ -401,49 +365,34 @@ function sameLocalTime(isoUtc, targetDate) {
   return d.getHours() === targetDate.getHours() && d.getMinutes() === targetDate.getMinutes();
 }
 
-// Szuka wydarzeń pasujących do fragmentu tytułu - execFile z argumentami
-// jako tablicą, więc treść od użytkownika nie trafia do powłoki.
+// Szuka wydarzeń pasujących do fragmentu tytułu (±365 dni).
 function icalSearch(query) {
-  return new Promise((resolve, reject) => {
-    execFile(
-      'ical',
-      ['search', query, '--from', '365 days ago', '--to', 'in 365 days', '-o', 'json'],
-      (error, stdout, stderr) => {
-        if (error) {
-          const firstLine = (stderr || error.message).split('\n')[0].replace(/^Error:\s*/, '');
-          reject(new Error(firstLine || 'nieznany błąd'));
-          return;
-        }
-        try {
-          const events = JSON.parse(stdout || '[]');
-          resolve(Array.isArray(events) ? events : []);
-        } catch {
-          reject(new Error('Nie udało się odczytać wyniku wyszukiwania.'));
-        }
-      }
-    );
-  });
+  return helper.call('search', [query]);
 }
 
-// Usuwa wydarzenie po pełnym ID (--id = dokładne dopasowanie, jedno
-// wydarzenie) i bez interaktywnego potwierdzenia (--force), bo działamy
-// z bota, nie z terminala.
-function icalDeleteById(id) {
-  return new Promise((resolve, reject) => {
-    execFile('ical', ['delete', '--id', id, '--force'], (error, stdout, stderr) => {
-      if (error) {
-        const firstLine = (stderr || error.message).split('\n')[0].replace(/^Error:\s*/, '');
-        reject(new Error(firstLine || 'nieznany błąd'));
-        return;
-      }
-      resolve(stdout);
-    });
-  });
+// Usuwa jedno wystąpienie wydarzenia (id + start_date); wydarzenie cykliczne
+// nigdy nie ginie w całości.
+function icalDeleteById(event) {
+  return helper.call('delete', [event.id, event.start_date]);
 }
 
 // Polling startuje dopiero na końcu pliku, po zarejestrowaniu wszystkich
 // handlerów.
-const bot = new TelegramBot(TOKEN, { polling: { autoStart: false } });
+// HTTP timeout on every Telegram request. The library sets none, so after the
+// Mac wakes up or changes network a long-poll on a dead socket hung forever:
+// the process stayed alive (watchdog saw a healthy PID) but received nothing.
+const bot = new TelegramBot(TOKEN, {
+  polling: { autoStart: false, params: { timeout: 30 } },
+  request: { timeout: 45 * 1000 },
+});
+
+// Count completed getUpdates calls so a stalled polling loop can be detected.
+const pollStats = { completed: 0, seenAtLastTick: 0, stallTicks: 0 };
+const getUpdatesRaw = bot.getUpdates.bind(bot);
+bot.getUpdates = (...args) => getUpdatesRaw(...args).then((updates) => {
+  pollStats.completed += 1;
+  return updates;
+});
 
 // --- Deduplikacja wiadomości ------------------------------------------------
 // Ta sama wiadomość (chat + message_id) przechodzi przez handlery tylko raz,
@@ -746,8 +695,7 @@ bot.onText(/^\/event(?:@\w+)?(?:\s+([\s\S]+))?$/, async (msg, match) => {
   const title = parsed.title || 'Wydarzenie';
 
   try {
-    await icalAdd(title, parsed.startIso);
-    const event = await findCreatedEvent(title);
+    const event = await icalAdd(title, parsed.startIso);
     const whenLabel = event ? formatLocalDateTime(event.start_date) : parsed.recognizedText;
     await bot.sendMessage(msg.chat.id, `✅ Dodano wydarzenie „${title}” — ${whenLabel}.`);
   } catch (err) {
@@ -808,11 +756,9 @@ bot.onText(/^\/usun(?:@\w+)?(?:\s+([\s\S]+))?$/, async (msg, match) => {
     }
 
     // Dokładnie jedno trafienie - jedyny przypadek, w którym w ogóle usuwamy.
-    // icalDeleteById nie przekazuje --span, więc ical stosuje domyślne
-    // --span this: dla wydarzenia cyklicznego kasuje tylko to wystąpienie,
-    // nigdy całą serię.
+    // Helper usuwa tylko to wystąpienie (span thisEvent), nigdy całą serię.
     const event = events[0];
-    await icalDeleteById(event.id);
+    await icalDeleteById(event);
     await bot.sendMessage(
       msg.chat.id,
       `🗑️ Usunięto wydarzenie „${event.title}” — ${formatLocalDateTime(event.start_date)}.`
@@ -1352,7 +1298,12 @@ bot.onText(/^\/link(?:@\w+)?(?:\s+([\s\S]+))?$/, async (msg, match) => {
 
 bot.on('message', async (msg) => {
   if (!isAuthorized(msg)) return;
-  if (!msg.text) return; // interesują nas tylko wiadomości tekstowe
+  if (!msg.text) {
+    // Photos, voice messages, files: say so instead of silently dropping them.
+    bot.sendMessage(msg.chat.id, '⚠️ Zapisuję tylko tekst. Zdjęcia, głosówki i pliki nie trafiają do inboxu - wyślij treść jako zwykłą wiadomość.')
+      .catch((err) => console.error('Błąd wysyłki odpowiedzi:', err.message));
+    return;
+  }
   if (msg.text.startsWith('/')) return; // komendy obsługujemy osobno
 
   try {
@@ -1862,5 +1813,22 @@ function checkHandlersRegisteredOnce() {
 bot.startPolling({ restart: false }).catch((err) => {
   console.error('Nie udało się uruchomić pollingu:', err.message);
 });
+
+// Last line of defence: if polling should be running but no getUpdates call
+// has completed for 4 checks in a row (about 2 minutes of awake time; timers
+// do not advance while the Mac sleeps), restart through start-bot.command.
+setInterval(() => {
+  if (connection.recovering) { pollStats.stallTicks = 0; pollStats.seenAtLastTick = pollStats.completed; return; }
+  if (pollStats.completed !== pollStats.seenAtLastTick) {
+    pollStats.seenAtLastTick = pollStats.completed;
+    pollStats.stallTicks = 0;
+    return;
+  }
+  pollStats.stallTicks += 1;
+  if (pollStats.stallTicks >= 4) {
+    console.error('Polling stoi w miejscu (brak odpowiedzi getUpdates od ~2 min) - kontrolowany restart bota.');
+    process.exit(EXIT_CODE_RESTART);
+  }
+}, 30 * 1000);
 
 console.log(`Bot Telegram uruchomiony i nasłuchuje... (PID ${process.pid}, handlery: ${JSON.stringify(HANDLER_COUNTS)})`);

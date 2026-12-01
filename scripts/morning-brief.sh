@@ -4,10 +4,9 @@
 # launchd (com.antonbrain.morningbrief) uruchamia go o 7:00, przy logowaniu
 # (RunAtLoad) i po wybudzeniu, jeśli 7:00 wypadła we śnie. Wiadomość idzie
 # najwyżej raz dziennie i tylko przed 14:00 (chyba że podasz --force).
-# Kalendarz czyta scripts/ical-today.command uruchamiany przez `open -a Terminal`
-# (`ical` spod launchd dostaje "Calendar access denied", Terminal ma dostęp):
-# skrypt czeka do 60 s na wynik w logs/ical/, a po odczycie daje znać, że okno
-# Terminala można zamknąć (logs/ical/today.ack).
+# Kalendarz czyta scripts/ical-today.sh przez JarvisHelper.app (własna zgoda
+# systemowa na Kalendarz, bez okna Terminala; spod launchd samo `ical` dostaje
+# "Calendar access denied").
 # Odczyt jest ponawiany do 5 razy co 30 s, a stderr każdej nieudanej próby trafia
 # do logu. Jeśli kalendarz dalej nie odpowiada, brief idzie z linią "kalendarz
 # chwilowo niedostępny", a skrypt czeka 20 min (z --force 2 min) na jedną
@@ -25,9 +24,7 @@ FIX="cd ~/anton_brain && scripts/morning-brief.sh --force"
 SEND_DEADLINE_HOUR=14
 CURL_ATTEMPTS=5
 CURL_PAUSE=30
-ICAL_COMMAND="$PROJECT_DIR/scripts/ical-today.command"
-ICAL_OUT="$PROJECT_DIR/logs/ical"
-ICAL_WAIT=60
+ICAL_SCRIPT="$PROJECT_DIR/scripts/ical-today.sh"
 ICAL_RETRIES=5
 ICAL_PAUSE="${ICAL_PAUSE:-30}"
 # Z --force (ręczne uruchomienie z terminala) dodatkowa próba po 2 min, nie 20.
@@ -72,49 +69,18 @@ fi
 CAL_DIR="$(mktemp -d -t morningbrief)"
 trap 'rm -rf "$LOCK_DIR" "$CAL_DIR"' EXIT
 
-# Sygnał dla ical-today.command, że wynik przeczytany: okno Terminala zamyka
-# się wtedy samo (z wnętrza Terminala - osascript spod launchd wisiałby na
-# zgodzie na sterowanie Terminalem).
-close_ical_window() {
-  touch "$ICAL_OUT/today.ack"
-}
-
-# Jedna próba odczytu kalendarza przez Terminal: JSON (dla wiadomości) i plain
-# (dla notatki). Błąd = brak wyniku po ICAL_WAIT s, kod wyjścia ical różny od 0,
-# cokolwiek na stderr albo JSON nie do odczytu; dokładny stderr ical idzie do
-# logu, każda linia z datą.
+# Jedna próba odczytu kalendarza przez JarvisHelper: JSON (dla wiadomości) i plain
+# (dla notatki). Błąd = helper zgłosił błąd albo nie odpowiedział w limicie
+# czasu; opis błędu idzie do logu, każda linia z datą.
 ical_once() {
-  local rc_json rc_plain waited=0
-  mkdir -p "$ICAL_OUT"
-  rm -f "$ICAL_OUT"/today.*
-  if ! open -a Terminal "$ICAL_COMMAND" 2> "$CAL_DIR/open.err"; then
-    log "open -a Terminal ical-today.command nieudane: $(tr '\n' ' ' < "$CAL_DIR/open.err")"
+  rm -f "$CAL_DIR"/today.* "$CAL_DIR"/events.* "$CAL_DIR"/err
+  if ! "$ICAL_SCRIPT" "$CAL_DIR"; then
+    log "Odczyt kalendarza przez JarvisHelper nieudany:"
+    ts_pipe < "$CAL_DIR/today.err"
     return 1
   fi
-  while [ ! -f "$ICAL_OUT/today.done" ]; do
-    if [ $waited -ge $ICAL_WAIT ]; then
-      log "ical-today.command: brak wyniku po ${ICAL_WAIT} s."
-      close_ical_window
-      return 1
-    fi
-    sleep 1
-    waited=$((waited + 1))
-  done
-  read -r rc_json rc_plain < "$ICAL_OUT/today.rc"
-  cp "$ICAL_OUT/today.json" "$CAL_DIR/events.json"
-  cp "$ICAL_OUT/today.plain" "$CAL_DIR/events.plain"
-  cp "$ICAL_OUT/today.err" "$CAL_DIR/err"
-  close_ical_window
-  log "Wynik ical-today.command z Terminala po ${waited} s."
-  if [ "${rc_json:-1}" != 0 ] || [ "${rc_plain:-1}" != 0 ] || [ -s "$CAL_DIR/err" ]; then
-    log "ical today: kody wyjścia json=${rc_json:-?} plain=${rc_plain:-?}, stderr:"
-    ts_pipe < "$CAL_DIR/err"
-    return 1
-  fi
-  if ! "$PY" -c 'import json, sys; json.load(sys.stdin)' < "$CAL_DIR/events.json" 2> /dev/null; then
-    log "ical today -o json: kod wyjścia 0, ale wynik nie jest poprawnym JSON-em."
-    return 1
-  fi
+  mv "$CAL_DIR/today.json" "$CAL_DIR/events.json"
+  mv "$CAL_DIR/today.plain" "$CAL_DIR/events.plain"
   return 0
 }
 
