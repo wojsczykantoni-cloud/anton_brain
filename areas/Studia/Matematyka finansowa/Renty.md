@@ -23,6 +23,26 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > 3. Co szukasz: `Wn` (ile uzbieram), `W0` (ile kapitału), `R` (jaka rata) czy `n` (ile rat)?
 > 4. Weź wzór z zielonej ramki.
 
+> [!tip] Z treści zadania do wzoru (znajdź swoje zdanie w tabeli)
+> | W treści jest | Szukam | Wzór |
+> |---|---|---|
+> | "przez ile miesięcy wpłacać z góry, aby zgromadzić" | `n` | przekształcony `Wn` z góry: `n = LN(1 + Wn*r/(R*(1+r)))/LN(1+r)` |
+> | "jaki kapitał zgromadzimy z wpłat" | `Wn` | tabela `Wn` (z dołu lub z góry) |
+> | "stan funduszu po k wypłatach" | `En` | `En = E*(1+r)^n - Wn renty` |
+> | "jaką stałą rentę można wypłacać przez X lat" | `R` | `R = W0*r/(1-(1+r)^(-n))` |
+> | "przez ile miesięcy można pobierać rentę" | `n` | `n = -LN(1 - W0*r/R)/LN(1+r)` |
+>
+> Gdy szukane `n` siedzi w wykładniku, wyciągasz je logarytmem `LN`. `n` nigdy nie jest daną, nie wpisuj go do arkusza.
+
+> [!tip] Rozpisane krok po kroku: szukam n, wpłaty z góry (zad. 5 z próbnego kolokwium)
+> 1. Dane: `R = 400`, `r = 0,015`, `Wn = 20000` (kapitał, który chcę zgromadzić). Szukane: `n`.
+> 2. Wzór na `Wn` z góry: `Wn = R*(1+r)*((1+r)^n - 1)/r`
+> 3. Wyciągnij `(1+r)^n`: pomnóż przez `r`, podziel przez `R*(1+r)`, dodaj 1. Wychodzi `(1+r)^n = 1 + Wn*r/(R*(1+r))`
+> 4. Liczby: `Wn*r = 20000*0,015 = 300`, `R*(1+r) = 400*1,015 = 406`, `300/406 = 0,7389`, więc `(1+r)^n = 1,7389`
+> 5. Logarytm: `n = LN(1,7389)/LN(1,015) = 37,16`
+>
+> W Excelu każdy krok w osobnej komórce, na końcu `=LN(1,7389)/LN(1,015)`.
+
 > [!success] WZORY: wartość końcowa i początkowa
 > | | z dołu | z góry |
 > |---|---|---|
