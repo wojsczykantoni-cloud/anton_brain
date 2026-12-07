@@ -46,22 +46,29 @@ Przekształcenia:
 - K0 = Kn*(1+r)^(-n)
 
 ## 4. Stopa efektywna i równoważna
-Szczegóły: [[Efektywna i równoważna stopa procentowa]]
-| Efektywna | procentowa | dyskontowa |
-|---|---|---|
-| proste | ref(n) = r/(1+(n-1)*r) | def(n) = d/(1-(n-1)*d) |
-| złożone, zgodna | ref = r | def = d |
-| podokresy | ref = (1+r/m)^m - 1 | def = 1 - (1-d/m)^m |
-| nadokresy | ref = (1+m*r)^(1/m) - 1 | def = 1 - (1-m*d)^(1/m) |
+Szczegóły i przykłady: [[Efektywna i równoważna stopa procentowa]]. Efektywna = rzeczywista stopa roczna. Dyskontowa d jest z góry (ujemny wykładnik).
 
-| Równoważna | procentowa | dyskontowa |
-|---|---|---|
-| proste | r = d/(1-n*d) | d = r/(1+n*r) |
-| złożone, zgodna | r = d/(1-d) | d = r/(1+r) |
+Efektywna stopa procentowa ref:
+| Dane | ref |
+|---|---|
+| nominalna r, m razy w roku | (1 + r/m)^m - 1 |
+| nominalna dyskontowa d, m razy w roku | (1 - d/m)^(-m) - 1 |
+| nominalna r, co m lat (nadokresy) | (1 + m*r)^(1/m) - 1 |
+| nominalna d, co m lat (nadokresy) | (1 - m*d)^(-1/m) - 1 |
+| ciągła, delta | EXP(delta) - 1 |
+| roczna kapitalizacja | ref = r, dla d: d/(1 - d) |
 
-- Nominalna z efektywnej: r = m*((1+ref)^(1/m) - 1)
-- Intensywność: delta = LN(1 + ref)
-- ref z delty: ref = EXP(delta) - 1
+Efektywna stopa dyskontowa def:
+- nominalna d, m razy w roku: def = 1 - (1 - d/m)^m
+- nominalna d, nadokresy: def = 1 - (1 - m*d)^(1/m)
+- roczna kapitalizacja: def = d
+- z ref: def = ref/(1 + ref)
+
+Proste (stopa w n-tym okresie): ref(n) = r/(1 + (n-1)*r), def(n) = d/(1 - (n-1)*d)
+
+Równoważna: proste r = d/(1 - n*d), d = r/(1 + n*r). Złożone (roczna kap.) r = d/(1 - d), d = r/(1 + r).
+
+Odwrotnie: r = m*((1 + ref)^(1/m) - 1), d = m*(1 - (1 - def)^(1/m)), delta = LN(1 + ref).
 
 ## 5. Renty
 Szczegóły: [[Renty]]. R - rata, r - stopa za okres raty, n - liczba rat, W0 - wartość początkowa, Wn - wartość końcowa, d = r/(1+r).
