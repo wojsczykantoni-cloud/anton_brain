@@ -12,6 +12,21 @@ Kolory: **zielony** = wzory, **pomarańczowy** = pułapki, **żółty** = jeszcz
 
 Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w latach, `r` - stopa procentowa (z dołu), `d` - stopa dyskontowa (z góry), `m` - liczba kapitalizacji w roku, `I = Kn - K0` - odsetki.
 
+> [!tip] Jak ruszyć z zadaniem (3 pytania)
+> 1. **Co dano, czego szukam?** Wypisz dane. `n` i `R` nie bywają jednocześnie dane, szukane to zwykle jedno z nich.
+> 2. **Jaki to typ?** Znajdź swoje słowa w tabeli.
+> 3. **Czy jednostki się zgadzają?** Stopa miesięczna oznacza `n` w miesiącach (8 lat = 96).
+>
+> | W treści jest | Typ | Wzór w sekcji |
+> |---|---|---|
+> | "przy jakiej stopie ... podwoi, potroi" | szukana stopa `r` | 2 lub 3: `r = (Kn/K0)^(1/n) - 1` |
+> | "po ilu latach", "po jakim czasie" | szukane `n` (jest w wykładniku, użyj `LN`) | 3 |
+> | "efektywna stopa", "kapitalizacja ... nominalna" | `ref` | 4 |
+> | "wpłacać stałą kwotę", "wypłacana stała renta" | renta | 5 |
+> | "stan funduszu po k wypłatach" | `En` | 5 |
+> | "przez ile miesięcy" przy rencie | `n` z renty | 5 |
+> | "jaką stałą rentę przez X lat" | `R` | 5 |
+
 > [!success] 1. Rachunek czasu ([[Rachunek czasu]])
 > | Reguła | N (liczba lat) |
 > |---|---|
