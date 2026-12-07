@@ -62,10 +62,32 @@ Szczegóły: [[Efektywna i równoważna stopa procentowa]]
 - Nominalna z efektywnej: r = m*((1+ref)^(1/m) - 1)
 - Intensywność: delta = LN(1 + ref)
 
-## 5. Stopa nominalna i realna
+## 5. Renty
+Szczegóły: [[Renty]]. R - rata, r - stopa za okres raty, n - liczba rat, W0 - wartość początkowa, Wn - wartość końcowa, d = r/(1+r).
+| | z dołu | z góry |
+|---|---|---|
+| wartość końcowa Wn | R*((1+r)^n - 1)/r | R*(1+r)*((1+r)^n - 1)/r |
+| wartość początkowa W0 | R*(1-(1+r)^(-n))/r | R*(1+r)*(1-(1+r)^(-n))/r |
+| wieczysta, W0 | R/r | R*(1+r)/r = R/d |
+
+Szukane:
+- rata z W0 (z dołu): R = W0*r/(1-(1+r)^(-n))
+- n z W0 (z dołu): n = -LN(1 - W0*r/R)/LN(1+r)
+- n z Wn (z góry): n = LN(1 + Wn*r/(R*(1+r)))/LN(1+r)
+- najwyższa rata renty wieczystej (z dołu): R = W0*r
+- stan funduszu po n wypłatach: En = E*(1+r)^n - Wn renty
+
+Renta uogólniona (rata różna od okresu stopy): r* = r/m (podokresy) lub m*r (nadokresy), potem
+- rata rzadsza niż kapitalizacja: r_ef = (1+r*)^l - 1 (l - kapitalizacji w okresie raty)
+- rata częstsza niż kapitalizacja: r_ef = (1+r*)^(1/l) - 1 (l - rat w okresie kapitalizacji)
+
+Renta wieczysta z kapitału K: z dołu R = K*r_ef, z góry R = K*r_ef/(1+r_ef).
+Renta bezterminowa cykliczna (co k lat): W0 = (P1*v + ... + Pk*v^k)/(1 - v^k), v = 1/(1+i).
+
+## 6. Stopa nominalna i realna
 Do uzupełnienia: wzoru nie było w materiałach (wpisz z zajęć).
 
-## 6. Pułapki i kolejność działań
+## 7. Pułapki i kolejność działań
 1. Najpierw okres: daty na n (reguła z polecenia), potem sprawdź jednostkę stopy (rok, półrocze, miesiąc).
 2. Z dołu (r) czy z góry (d)? To inny wzór.
 3. Kapitalizacja częstsza niż roczna: m w wykładniku, r/m w nawiasie.
@@ -73,5 +95,7 @@ Do uzupełnienia: wzoru nie było w materiałach (wpisz z zajęć).
 5. Szukasz r: Kn/K0; szukasz d: K0/Kn (odwrotnie). Potem pierwiastek.
 6. Odsetki skumulowane = Kn - suma wpłat. Wypłata pomniejsza kapitał w momencie wypłaty.
 7. Stopa jako ułamek (3,5% = 0,035). Zaokrąglaj dopiero na końcu.
+8. Renta: stopa musi być za okres raty. Wypłaty na koniec okresu to renta z dołu, z góry = wzór z dołu * (1+r).
+9. Stan funduszu = E*(1+r)^n - Wn renty, nie E - n*R.
 
 PDF do wydruku: "Wzory - Matematyka finansowa.pdf" (wrzuć obok tej notatki).
