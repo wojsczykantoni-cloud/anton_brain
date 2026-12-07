@@ -63,6 +63,8 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > [!success] WZÓR: stan funduszu emerytalnego po n wypłatach
 > `En = E*(1+r)^n - Wn renty`
 >
+> `E` - kwota, którą masz na funduszu na starcie (np. 50000 zł). `En` - ile zostanie na funduszu po `n` wypłatach. `E*(1+r)^n` - tyle urosłaby cała kwota bez wypłat. `Wn renty` - wartość końcowa wypłacanych rat.
+>
 > `Wn renty` bierzesz z dołu (wypłaty na koniec okresu) albo z góry (na początku).
 
 > [!example] Przykłady z liczbami (to zad. 5 i 6 z próbnego kolokwium)

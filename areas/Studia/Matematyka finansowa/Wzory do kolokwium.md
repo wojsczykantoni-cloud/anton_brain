@@ -78,7 +78,8 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > - `n` z `W0` (z dołu): `n = -LN(1 - W0*r/R)/LN(1+r)`
 > - `n` z `Wn` (z góry): `n = LN(1 + Wn*r/(R*(1+r)))/LN(1+r)`
 > - najwyższa rata renty wieczystej (z dołu): `R = W0*r`
-> - stan funduszu po `n` wypłatach: `En = E*(1+r)^n - Wn renty`
+> - stan funduszu po `n` wypłatach: `En = E*(1+r)^n - Wn renty`, gdzie `E` to kwota na funduszu na starcie (np. 50000 zł), `En` to stan po `n` wypłatach
+> - w zadaniach o racie i liczbie rat ta sama kwota startowa jest w tabeli jako `W0` (np. `W0 = E = 50000`)
 >
 > Renta uogólniona (rata różna od okresu stopy): `r* = r/m` (lub `m*r`), potem rata rzadsza: `r_ef = (1+r*)^l - 1`, rata częstsza: `r_ef = (1+r*)^(1/l) - 1`.
 
