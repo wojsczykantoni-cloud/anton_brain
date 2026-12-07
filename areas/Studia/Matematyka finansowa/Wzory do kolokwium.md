@@ -61,6 +61,7 @@ Szczegóły: [[Efektywna i równoważna stopa procentowa]]
 
 - Nominalna z efektywnej: r = m*((1+ref)^(1/m) - 1)
 - Intensywność: delta = LN(1 + ref)
+- ref z delty: ref = EXP(delta) - 1
 
 ## 5. Renty
 Szczegóły: [[Renty]]. R - rata, r - stopa za okres raty, n - liczba rat, W0 - wartość początkowa, Wn - wartość końcowa, d = r/(1+r).
