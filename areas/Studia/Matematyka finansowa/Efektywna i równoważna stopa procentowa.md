@@ -92,5 +92,18 @@ Kolory w tej notatce: **niebieski** = co to jest, **turkusowy** = jak zrobić za
 > - Stopa nominalna i realna (inflacja): wzoru brak w materiałach
 > - Przeciętna stopa procentowa: zobacz [[Przeciętna stopa procentowa]]
 
+> [!abstract] ŚCIĄGA: efektywna i równoważna
+> | Temat | Wzór |
+> |---|---|
+> | Efektywna z r, m razy w roku | `ref = (1 + r/m)^m - 1` |
+> | Efektywna z d, m razy w roku | `ref = (1 - d/m)^(-m) - 1` |
+> | Efektywna z r, nadokresy | `ref = (1 + m*r)^(1/m) - 1` |
+> | Efektywna z d, nadokresy | `ref = (1 - m*d)^(-1/m) - 1` |
+> | Efektywna ciągła | `ref = EXP(delta) - 1` |
+> | Efektywna dyskontowa | `def = 1 - (1 - d/m)^m`, nadokresy `1 - (1 - m*d)^(1/m)`, `def = ref/(1+ref)` |
+> | Równoważna prosta | `r = d/(1 - n*d)`, `d = r/(1 + n*r)` |
+> | Równoważna złożona | `r = d/(1 - d)`, `d = r/(1 + r)` |
+> | Nominalna z efektywnej | `r = m*((1+ref)^(1/m) - 1)`, `delta = LN(1+ref)` |
+
 ## Zobacz też
 [[Procent złożony]], [[Wzory do kolokwium]]

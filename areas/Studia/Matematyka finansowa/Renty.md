@@ -115,5 +115,19 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 >
 > **Zestaw 7:** rata półroczna przy kapitalizacji rocznej (zad. 1), liczba wpłat (zad. 2, 3), rata przy kapitalizacji kwartalnej (zad. 4), cena na raty (zad. 5), wartość przyszła i teraźniejsza wkładów z góry (zad. 6), renta co 4 lata (zad. 7), opłaty za studia (zad. 8), renty wieczyste z kapitału (zad. 9).
 
+> [!abstract] ŚCIĄGA: renty
+> | Temat | Wzór |
+> |---|---|
+> | Renta z dołu, wartość końcowa | `Wn = R*((1+r)^n - 1)/r` |
+> | Renta z góry, wartość końcowa | `Wn = R*(1+r)*((1+r)^n - 1)/r` |
+> | Renta z dołu, wartość bieżąca | `W0 = R*(1 - (1+r)^(-n))/r` |
+> | Renta z góry, wartość bieżąca | `W0 = R*(1+r)*(1 - (1+r)^(-n))/r` |
+> | Wieczysta z dołu / z góry | `W0 = R/r` / `W0 = R*(1+r)/r` |
+> | Rata z W0 (z dołu) | `R = W0*r/(1 - (1+r)^(-n))` |
+> | Liczba rat z W0 (z dołu) | `n = -LN(1 - W0*r/R)/LN(1+r)` |
+> | Liczba rat z Wn (z góry) | `n = LN(1 + Wn*r/(R*(1+r)))/LN(1+r)` |
+> | Stan funduszu po n wypłatach | `En = E*(1+r)^n - Wn renty` (E = kwota startowa = W0) |
+> | Renta uogólniona | `r* = r/m` (lub `m*r`), rzadsza rata `r_ef = (1+r*)^l - 1`, częstsza `r_ef = (1+r*)^(1/l) - 1` |
+
 ## Zobacz też
 [[Procent złożony]], [[Efektywna i równoważna stopa procentowa]], [[Wzory do kolokwium]]

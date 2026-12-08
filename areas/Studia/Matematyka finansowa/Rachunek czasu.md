@@ -26,5 +26,14 @@ Część [[Matematyka finansowa]]. Zakres kolokwium: obliczanie czasu lokaty (li
 - Liczba lat między datami według reguł (zad. 2): 31.08.2003 i 15.06.2014; 27.01.2008 i 30.06.2016; 31.07.1985 i 31.08.2022.
 - To samo funkcjami Excela (zad. 3).
 
+> [!abstract] ŚCIĄGA: rachunek czasu
+> | Temat | Wzór |
+> |---|---|
+> | Rachunek czasu: dokładna | dni / rzeczywista liczba dni w roku |
+> | księgowa | dni / 365 |
+> | przybliżona | DNI.360 / 365 |
+> | bankowa | dni / 360 |
+> | zwykła | DNI.360 / 360 |
+
 ## Zobacz też
 [[Procent prosty]], [[Wzory do kolokwium]]

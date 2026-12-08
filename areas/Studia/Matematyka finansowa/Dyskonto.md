@@ -53,5 +53,16 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > 3. Weksel na 3 miesiące: `n = 3/12 = 0,25` roku.
 > 4. Stopa przychodów banku jest wyższa niż `d`, bo bank dostaje odsetki od mniejszej kwoty.
 
+> [!abstract] ŚCIĄGA: dyskonto
+> | Temat | Wzór |
+> |---|---|
+> | Wartość dziś, złożone | `K0 = Kn*(1+r)^(-n)` |
+> | Wartość dziś, proste | `K0 = Kn/(1 + n*r)` |
+> | Dyskonto matematyczne | `Dm = Kn - K0`, proste `D = Kn*n*r/(1 + n*r)` |
+> | Dyskonto handlowe (weksel) | `K0 = Kn*(1 - n*d)`, `D = Kn*n*d`, `d_H(n) = 1 - n*d` |
+> | Dyskonto złożone z góry | `K0 = Kn*(1 - d)^n` |
+> | Stopa przychodów banku | `r = d/(1 - n*d)` |
+> | Weksel z odsetkami | `Kn = K*(1 + n*r)`, potem `K0 = Kn*(1 - n*d)` |
+
 ## Zobacz też
 [[Procent prosty]], [[Procent złożony]], [[Efektywna i równoważna stopa procentowa]], [[Wzory do kolokwium]]

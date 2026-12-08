@@ -89,5 +89,20 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > - Fisher: `1+r = (1+i)(1+r_i)`, `r_i = (r-i)/(1+i)`
 > Pełny opis: sekcja 8 w [[Wzory do kolokwium]].
 
+> [!abstract] ŚCIĄGA: przeciętna stopa i inflacja
+> | Temat | Wzór |
+> |---|---|
+> | Przeciętna prosta | `r_sr = (r1*n1 + r2*n2 + ...)/N` |
+> | Przeciętna złożona z dołu | `(1+r_sr)^N = (1+r1)^n1 * (1+r2)^n2 * ...` |
+> | Przeciętna z góry | `d_sr = 1 - ((1-d1)^n1 * (1-d2)^n2 * ...)^(1/N)` |
+> | Przeciętna podokresy | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
+> | Przeciętna ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_j = LN(1+r_j)` |
+> | Zasada przeciętnej kwartalnej | jednostka = kwartał, `N` i `n_j` w kwartałach, stopy `r/4` |
+> | Fisher | `1 + r = (1+i)*(1+r_i)` |
+> | Stopa realna | `r_i = (r - i)/(1 + i)` |
+> | Inflacja | `i = (r - r_i)/(1 + r_i)` |
+> | Inflacja za m okresów | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
+> | Przeciętna inflacja | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
+
 ## Zobacz też
 [[Procent złożony]], [[Efektywna i równoważna stopa procentowa]], [[Dyskonto]], [[Wzory do kolokwium]]

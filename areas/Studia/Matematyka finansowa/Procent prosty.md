@@ -27,5 +27,13 @@ K0 - kapitał początkowy, Kn - wartość po n okresach.
 ## Do uzupełnienia
 - Zasady przeliczania stopy rocznej na okres krótszy lub dłuższy w oprocentowaniu prostym
 
+> [!abstract] ŚCIĄGA: procent prosty
+> | Temat | Wzór |
+> |---|---|
+> | Prosty z dołu: kapitał | `Kn = K0*(1 + n*r)` |
+> | Prosty z dołu: stopa | `r = (Kn - K0)/(n*K0)` |
+> | Prosty z góry: kapitał | `Kn = K0/(1 - n*d)` |
+> | Prosty z góry: stopa | `d = (Kn - K0)/(n*Kn)` |
+
 ## Zobacz też
 [[Rachunek czasu]], [[Procent złożony]], [[Wzory do kolokwium]]

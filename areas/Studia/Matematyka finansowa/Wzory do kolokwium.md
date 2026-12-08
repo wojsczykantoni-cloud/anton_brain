@@ -160,3 +160,93 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > 12. Dyskonto handlowe `Kn*(1 - n*d)` i matematyczne `Kn/(1 + n*r)` to dwa różne wzory.
 
 PDF do wydruku: "Wzory - Matematyka finansowa.pdf" (wrzuć obok tej notatki, nie zawiera jeszcze rent, przeciętnej stopy i dyskonta).
+
+## ŚCIĄGA: wszystkie wzory, temat → wzór
+
+> [!abstract] ŚCIĄGA: 1. Czas
+> | Temat | Wzór |
+> |---|---|
+> | Rachunek czasu: dokładna | dni / rzeczywista liczba dni w roku |
+> | księgowa | dni / 365 |
+> | przybliżona | DNI.360 / 365 |
+> | bankowa | dni / 360 |
+> | zwykła | DNI.360 / 360 |
+
+> [!abstract] ŚCIĄGA: 2. Proste
+> | Temat | Wzór |
+> |---|---|
+> | Prosty z dołu: kapitał | `Kn = K0*(1 + n*r)` |
+> | Prosty z dołu: stopa | `r = (Kn - K0)/(n*K0)` |
+> | Prosty z góry: kapitał | `Kn = K0/(1 - n*d)` |
+> | Prosty z góry: stopa | `d = (Kn - K0)/(n*Kn)` |
+
+> [!abstract] ŚCIĄGA: 3. Złożone
+> | Temat | Wzór |
+> |---|---|
+> | Złożony z dołu, roczna | `Kn = K0*(1+r)^n` |
+> | Złożony z dołu, podokresy | `Kn = K0*(1+r/m)^(m*n)` |
+> | Złożony z dołu, nadokresy | `Kn = K0*(1+m*r)^(n/m)` |
+> | Złożony z góry, roczna | `Kn = K0*(1-d)^(-n)` |
+> | Złożony z góry, podokresy | `Kn = K0*(1-d/m)^(-m*n)` |
+> | Złożony z góry, nadokresy | `Kn = K0*(1-m*d)^(-n/m)` |
+> | Ciągła | `Kn = K0*EXP(delta*n)` |
+> | Stopa z kapitałów | `r = (Kn/K0)^(1/n) - 1`; podokresy `r = m*((Kn/K0)^(1/(m*n)) - 1)`; `d = 1 - (K0/Kn)^(1/n)` |
+> | Czas | `n = LN(Kn/K0)/LN(1+r)`, Excel `LOG(Kn/K0; 1+r)` |
+> | Wartość dziś | `K0 = Kn*(1+r)^(-n)` |
+
+> [!abstract] ŚCIĄGA: 4. Efektywna
+> | Temat | Wzór |
+> |---|---|
+> | Efektywna z r, m razy w roku | `ref = (1 + r/m)^m - 1` |
+> | Efektywna z d, m razy w roku | `ref = (1 - d/m)^(-m) - 1` |
+> | Efektywna z r, nadokresy | `ref = (1 + m*r)^(1/m) - 1` |
+> | Efektywna z d, nadokresy | `ref = (1 - m*d)^(-1/m) - 1` |
+> | Efektywna ciągła | `ref = EXP(delta) - 1` |
+> | Efektywna dyskontowa | `def = 1 - (1 - d/m)^m`, nadokresy `1 - (1 - m*d)^(1/m)`, `def = ref/(1+ref)` |
+> | Równoważna prosta | `r = d/(1 - n*d)`, `d = r/(1 + n*r)` |
+> | Równoważna złożona | `r = d/(1 - d)`, `d = r/(1 + r)` |
+> | Nominalna z efektywnej | `r = m*((1+ref)^(1/m) - 1)`, `delta = LN(1+ref)` |
+
+> [!abstract] ŚCIĄGA: 5. Przeciętna stopa
+> | Temat | Wzór |
+> |---|---|
+> | Przeciętna prosta | `r_sr = (r1*n1 + r2*n2 + ...)/N` |
+> | Przeciętna złożona z dołu | `(1+r_sr)^N = (1+r1)^n1 * (1+r2)^n2 * ...` |
+> | Przeciętna z góry | `d_sr = 1 - ((1-d1)^n1 * (1-d2)^n2 * ...)^(1/N)` |
+> | Przeciętna podokresy | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
+> | Przeciętna ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_j = LN(1+r_j)` |
+> | Zasada przeciętnej kwartalnej | jednostka = kwartał, `N` i `n_j` w kwartałach, stopy `r/4` |
+
+> [!abstract] ŚCIĄGA: 6. Renty
+> | Temat | Wzór |
+> |---|---|
+> | Renta z dołu, wartość końcowa | `Wn = R*((1+r)^n - 1)/r` |
+> | Renta z góry, wartość końcowa | `Wn = R*(1+r)*((1+r)^n - 1)/r` |
+> | Renta z dołu, wartość bieżąca | `W0 = R*(1 - (1+r)^(-n))/r` |
+> | Renta z góry, wartość bieżąca | `W0 = R*(1+r)*(1 - (1+r)^(-n))/r` |
+> | Wieczysta z dołu / z góry | `W0 = R/r` / `W0 = R*(1+r)/r` |
+> | Rata z W0 (z dołu) | `R = W0*r/(1 - (1+r)^(-n))` |
+> | Liczba rat z W0 (z dołu) | `n = -LN(1 - W0*r/R)/LN(1+r)` |
+> | Liczba rat z Wn (z góry) | `n = LN(1 + Wn*r/(R*(1+r)))/LN(1+r)` |
+> | Stan funduszu po n wypłatach | `En = E*(1+r)^n - Wn renty` (E = kwota startowa = W0) |
+> | Renta uogólniona | `r* = r/m` (lub `m*r`), rzadsza rata `r_ef = (1+r*)^l - 1`, częstsza `r_ef = (1+r*)^(1/l) - 1` |
+
+> [!abstract] ŚCIĄGA: 7. Dyskonto
+> | Temat | Wzór |
+> |---|---|
+> | Wartość dziś, złożone | `K0 = Kn*(1+r)^(-n)` |
+> | Wartość dziś, proste | `K0 = Kn/(1 + n*r)` |
+> | Dyskonto matematyczne | `Dm = Kn - K0`, proste `D = Kn*n*r/(1 + n*r)` |
+> | Dyskonto handlowe (weksel) | `K0 = Kn*(1 - n*d)`, `D = Kn*n*d`, `d_H(n) = 1 - n*d` |
+> | Dyskonto złożone z góry | `K0 = Kn*(1 - d)^n` |
+> | Stopa przychodów banku | `r = d/(1 - n*d)` |
+> | Weksel z odsetkami | `Kn = K*(1 + n*r)`, potem `K0 = Kn*(1 - n*d)` |
+
+> [!abstract] ŚCIĄGA: 8. Inflacja
+> | Temat | Wzór |
+> |---|---|
+> | Fisher | `1 + r = (1+i)*(1+r_i)` |
+> | Stopa realna | `r_i = (r - i)/(1 + i)` |
+> | Inflacja | `i = (r - r_i)/(1 + r_i)` |
+> | Inflacja za m okresów | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
+> | Przeciętna inflacja | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |

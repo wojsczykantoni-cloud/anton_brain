@@ -39,5 +39,19 @@ Część [[Matematyka finansowa]]. Odsetki doliczane do kapitału, kolejne odset
 ## Do uzupełnienia
 - Sposób liczenia procentu należnego za wybrany rok (zad. 4)
 
+> [!abstract] ŚCIĄGA: procent złożony
+> | Temat | Wzór |
+> |---|---|
+> | Złożony z dołu, roczna | `Kn = K0*(1+r)^n` |
+> | Złożony z dołu, podokresy | `Kn = K0*(1+r/m)^(m*n)` |
+> | Złożony z dołu, nadokresy | `Kn = K0*(1+m*r)^(n/m)` |
+> | Złożony z góry, roczna | `Kn = K0*(1-d)^(-n)` |
+> | Złożony z góry, podokresy | `Kn = K0*(1-d/m)^(-m*n)` |
+> | Złożony z góry, nadokresy | `Kn = K0*(1-m*d)^(-n/m)` |
+> | Ciągła | `Kn = K0*EXP(delta*n)` |
+> | Stopa z kapitałów | `r = (Kn/K0)^(1/n) - 1`; podokresy `r = m*((Kn/K0)^(1/(m*n)) - 1)`; `d = 1 - (K0/Kn)^(1/n)` |
+> | Czas | `n = LN(Kn/K0)/LN(1+r)`, Excel `LOG(Kn/K0; 1+r)` |
+> | Wartość dziś | `K0 = Kn*(1+r)^(-n)` |
+
 ## Zobacz też
 [[Procent prosty]], [[Efektywna i równoważna stopa procentowa]], [[Wzory do kolokwium]]
