@@ -6,26 +6,30 @@ people: []
 created: 2026-11-02
 ---
 # Wzory do kolokwium
-Jedna strona ze wszystkimi wzorami z [[Matematyka finansowa]]. Szczegóły i przykłady są w notatkach tematycznych.
+Baza wszystkich wzorów z [[Matematyka finansowa]]. Na górze mapa, z czego korzystać, niżej wzory w sekcjach 1 do 8 i pułapki. Szczegóły i przykłady są w notatkach tematycznych.
 
-Kolory: **zielony** = wzory, **pomarańczowy** = pułapki, **żółty** = jeszcze nie przerobione.
+Kolory: **zielony** = wzory, **turkusowy** = jak ruszyć, **pomarańczowy** = pułapki, **żółty** = do potwierdzenia z wykładu.
 
 Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w latach, `r` - stopa procentowa (z dołu), `d` - stopa dyskontowa (z góry), `m` - liczba kapitalizacji w roku, `I = Kn - K0` - odsetki.
 
-> [!tip] Jak ruszyć z zadaniem (3 pytania)
-> 1. **Co dano, czego szukam?** Wypisz dane. `n` i `R` nie bywają jednocześnie dane, szukane to zwykle jedno z nich.
-> 2. **Jaki to typ?** Znajdź swoje słowa w tabeli.
-> 3. **Czy jednostki się zgadzają?** Stopa miesięczna oznacza `n` w miesiącach (8 lat = 96).
+> [!tip] MAPA: z czego korzystać
+> | W treści zadania | Sekcja |
+> |---|---|
+> | daty, liczba dni, reguły liczenia czasu | 1 |
+> | odsetki proste | 2 |
+> | kapitał po `n` latach, jaka stopa, po ilu latach (procent złożony) | 3 |
+> | efektywna, nominalna, równoważna stopa, kapitalizacja ciągła | 4 |
+> | zmienne stopy w czasie, przeciętna stopa | 5 |
+> | stałe wpłaty lub wypłaty, fundusz, renta, wieczysta | 6 |
+> | weksel, dyskonto, wartość dziś kwoty płatnej później | 7 |
+> | inflacja, stopa realna | 8 |
 >
-> | W treści jest | Typ | Wzór w sekcji |
-> |---|---|---|
-> | "przy jakiej stopie ... podwoi, potroi" | szukana stopa `r` | 2 lub 3: `r = (Kn/K0)^(1/n) - 1` |
-> | "po ilu latach", "po jakim czasie" | szukane `n` (jest w wykładniku, użyj `LN`) | 3 |
-> | "efektywna stopa", "kapitalizacja ... nominalna" | `ref` | 4 |
-> | "wpłacać stałą kwotę", "wypłacana stała renta" | renta | 5 |
-> | "stan funduszu po k wypłatach" | `En` | 5 |
-> | "przez ile miesięcy" przy rencie | `n` z renty | 5 |
-> | "jaką stałą rentę przez X lat" | `R` | 5 |
+> **Próbne kolokwium:** zad. 1 (sekcje 2 i 3), zad. 2 (3), zad. 3 (5), zad. 4 (4), zad. 5 i 6 (6), zad. 7 (8, w razie potrzeby 5).
+
+> [!tip] Jak ruszyć z zadaniem (3 pytania)
+> 1. **Co dano, czego szukam?** Wypisz dane. `n` i `R` nie bywają jednocześnie dane.
+> 2. **Jaki to typ?** Znajdź słowa w mapie wyżej. Szukane `n` siedzi w wykładniku, użyj `LN`.
+> 3. **Czy jednostki się zgadzają?** Stopa miesięczna oznacza `n` w miesiącach (8 lat = 96).
 
 > [!success] 1. Rachunek czasu ([[Rachunek czasu]])
 > | Reguła | N (liczba lat) |
@@ -79,7 +83,20 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 >
 > Odwrotnie: nominalna `r = m*((1 + ref)^(1/m) - 1)`, `d = m*(1 - (1 - def)^(1/m))`, `delta = LN(1 + ref)`.
 
-> [!success] 5. Renty ([[Renty]])
+> [!success] 5. Przeciętna stopa procentowa ([[Przeciętna stopa procentowa]])
+> Jedna stała stopa dająca ten sam kapitał końcowy co odcinki ze stopami `r_i` o długościach `n_i` (suma = `N`).
+>
+> | Kapitalizacja | Przeciętna stopa |
+> |---|---|
+> | prosta | `r_sr = (r1*n1 + r2*n2 + ...)/N` |
+> | złożona z dołu | `r_sr = ((1+r1)^n1 * (1+r2)^n2 * ...)^(1/N) - 1` |
+> | złożona z góry | `d_sr = 1 - ((1-d1)^n1 * (1-d2)^n2 * ...)^(1/N)` |
+> | w podokresach | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
+> | ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_i = LN(1 + r_i)` |
+>
+> Kroki: policz długości odcinków, zamień stopy roczne na stopy za okres kapitalizacji (`r/m`), zapisz równanie czynników, wyciągnij szukaną.
+
+> [!success] 6. Renty ([[Renty]])
 > `R` - rata, `r` - stopa za okres raty, `n` - liczba rat. Z góry = wzór z dołu razy `(1+r)`.
 >
 > | | z dołu | z góry |
@@ -97,24 +114,26 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > - w zadaniach o racie i liczbie rat ta sama kwota startowa jest w tabeli jako `W0` (np. `W0 = E = 50000`)
 >
 > Renta uogólniona (rata różna od okresu stopy): `r* = r/m` (lub `m*r`), potem rata rzadsza: `r_ef = (1+r*)^l - 1`, rata częstsza: `r_ef = (1+r*)^(1/l) - 1`.
-
-> [!success] 6. Przeciętna stopa procentowa ([[Przeciętna stopa procentowa]])
-> Jedna stała stopa dająca ten sam kapitał końcowy co odcinki ze stopami `r_i` o długościach `n_i` (suma = `N`).
 >
-> | Kapitalizacja | Przeciętna stopa |
+> Ciąg płatności dowolnych `P_t` w chwili `t`: złożone `W0 = suma P_t*(1+r)^(-t)`, `Wn = suma P_t*(1+r)^(n-t)`; proste `W0 = suma P_t/(1 + t*r)`.
+
+> [!success] 7. Dyskonto ([[Dyskonto]])
+> | Co | Wzór |
 > |---|---|
-> | prosta | `r_sr = (r1*n1 + r2*n2 + ...)/N` |
-> | złożona z dołu | `r_sr = ((1+r1)^n1 * (1+r2)^n2 * ...)^(1/N) - 1` |
-> | złożona z góry | `d_sr = 1 - ((1-d1)^n1 * (1-d2)^n2 * ...)^(1/N)` |
-> | w podokresach | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
-> | ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_i = LN(1 + r_i)` |
->
-> Kroki: policz długości odcinków, zamień stopy roczne na stopy za okres kapitalizacji (`r/m`), zapisz równanie czynników, wyciągnij szukaną.
+> | wartość dziś, złożone / proste | `K0 = Kn*(1+r)^(-n)` / `K0 = Kn/(1 + n*r)` |
+> | dyskonto matematyczne | `Dm = Kn - K0` |
+> | weksel (dyskonto handlowe) | `K0 = Kn*(1 - n*d)`, `D = Kn*n*d`, `d = D/(Kn*n)` |
+> | stopa przychodów banku | `r = d/(1 - n*d)` |
+> | weksel z odsetkami prostymi | `Kn = K*(1 + n*r)`, potem `K0 = Kn*(1 - n*d)` |
 
-> [!question] 7. Stopa nominalna i realna (jeszcze nie przerobione)
-> Wzoru brak w materiałach. Inflacja okresowa i przeciętna liczona jest składaniem czynników, jak w sekcji 6 (zad. 7 próbnego kolokwium).
+> [!question] 8. Inflacja i stopa realna (do potwierdzenia z wykładu)
+> Wzory wyprowadzone ze składania czynników, bez slajdów z wykładu:
+> - stopa za dłuższy okres z przeciętnej krótszego: `(1 + i)^k - 1`
+> - roczna z czterech kwartałów: `(1+i1)(1+i2)(1+i3)(1+i4) - 1`
+> - przeciętna kwartalna: `((1+i1)(1+i2)(1+i3)(1+i4))^(1/4) - 1`
+> - stopa realna z nominalnej `r` i inflacji `i`: `(1 + r)/(1 + i) - 1` (wzór standardowy)
 
-> [!warning] 8. Pułapki i kolejność działań
+> [!warning] 9. Pułapki i kolejność działań
 > 1. Najpierw okres: daty na `n` (reguła z polecenia), potem sprawdź jednostkę stopy (rok, półrocze, miesiąc).
 > 2. Z dołu (`r`) czy z góry (`d`)? To inny wzór.
 > 3. Kapitalizacja częstsza niż roczna: `m` w wykładniku, `r/m` w nawiasie.
@@ -125,5 +144,7 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > 8. Renta: stopa musi być za okres raty. Wypłaty na koniec okresu to renta z dołu.
 > 9. Stan funduszu = `E*(1+r)^n - Wn renty`, nie `E - n*R`.
 > 10. Stopa dyskontowa `d`: `(1 - d/m)^(-m)`, minus w nawiasie i minus w wykładniku.
+> 11. Przeciętna stopa: stopa roczna przy kapitalizacji kwartalnej to `r/4` za kwartał, a 0,75 roku to 3 kwartały.
+> 12. Dyskonto handlowe `Kn*(1 - n*d)` i matematyczne `Kn/(1 + n*r)` to dwa różne wzory.
 
-PDF do wydruku: "Wzory - Matematyka finansowa.pdf" (wrzuć obok tej notatki).
+PDF do wydruku: "Wzory - Matematyka finansowa.pdf" (wrzuć obok tej notatki, nie zawiera jeszcze rent, przeciętnej stopy i dyskonta).

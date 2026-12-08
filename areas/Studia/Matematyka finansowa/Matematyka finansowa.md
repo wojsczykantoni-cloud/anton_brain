@@ -20,8 +20,8 @@ Przedmiot na Analityce Gospodarczej, hub w [[Studia]]. Z [[2026-10-25]]: za 2 ty
 4. [[Efektywna i równoważna stopa procentowa]] - stopa efektywna, równoważna, nominalna
 5. [[Renty]] - renty z dołu i z góry, fundusz emerytalny, renta wieczysta, renta uogólniona
 6. [[Przeciętna stopa procentowa]] - stała stopa zastępująca zmienne stopy, kapitalizacja prosta, złożona, ciągła
-7. [[Wzory do kolokwium]] - wszystkie wzory na jednej stronie (PDF do wydruku: "Wzory - Matematyka finansowa.pdf")
+7. [[Dyskonto]] - weksle, dyskonto matematyczne i handlowe, wartość dziś
+8. [[Wzory do kolokwium]] - wszystkie wzory na jednej stronie (PDF do wydruku: "Wzory - Matematyka finansowa.pdf")
 
 ## Braki
-- Inflacja i stopa realna (próbny zestaw, zad. 7)
-- Dyskonto: weksle, dyskonto matematyczne i handlowe (zestaw "Przeciętna stopa, dyskonto", zad. 4-10)
+- Inflacja i stopa realna (próbny zestaw, zad. 7): wzory wyprowadzone, do potwierdzenia z wykładem
