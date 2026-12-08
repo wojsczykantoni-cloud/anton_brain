@@ -98,10 +98,23 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 >
 > Renta uogólniona (rata różna od okresu stopy): `r* = r/m` (lub `m*r`), potem rata rzadsza: `r_ef = (1+r*)^l - 1`, rata częstsza: `r_ef = (1+r*)^(1/l) - 1`.
 
-> [!question] 6. Stopa nominalna i realna, przeciętna stopa (jeszcze nie przerobione)
-> Wzorów brak w materiałach. Uzupełnimy po nauce tych tematów (zad. 3 i 7 próbnego kolokwium).
+> [!success] 6. Przeciętna stopa procentowa ([[Przeciętna stopa procentowa]])
+> Jedna stała stopa dająca ten sam kapitał końcowy co odcinki ze stopami `r_i` o długościach `n_i` (suma = `N`).
+>
+> | Kapitalizacja | Przeciętna stopa |
+> |---|---|
+> | prosta | `r_sr = (r1*n1 + r2*n2 + ...)/N` |
+> | złożona z dołu | `r_sr = ((1+r1)^n1 * (1+r2)^n2 * ...)^(1/N) - 1` |
+> | złożona z góry | `d_sr = 1 - ((1-d1)^n1 * (1-d2)^n2 * ...)^(1/N)` |
+> | w podokresach | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
+> | ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_i = LN(1 + r_i)` |
+>
+> Kroki: policz długości odcinków, zamień stopy roczne na stopy za okres kapitalizacji (`r/m`), zapisz równanie czynników, wyciągnij szukaną.
 
-> [!warning] 7. Pułapki i kolejność działań
+> [!question] 7. Stopa nominalna i realna (jeszcze nie przerobione)
+> Wzoru brak w materiałach. Inflacja okresowa i przeciętna liczona jest składaniem czynników, jak w sekcji 6 (zad. 7 próbnego kolokwium).
+
+> [!warning] 8. Pułapki i kolejność działań
 > 1. Najpierw okres: daty na `n` (reguła z polecenia), potem sprawdź jednostkę stopy (rok, półrocze, miesiąc).
 > 2. Z dołu (`r`) czy z góry (`d`)? To inny wzór.
 > 3. Kapitalizacja częstsza niż roczna: `m` w wykładniku, `r/m` w nawiasie.

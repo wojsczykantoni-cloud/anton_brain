@@ -90,7 +90,7 @@ Kolory w tej notatce: **niebieski** = co to jest, **turkusowy** = jak zrobić za
 
 > [!question] Do uzupełnienia
 > - Stopa nominalna i realna (inflacja): wzoru brak w materiałach
-> - Przeciętna stopa procentowa: brak wzoru
+> - Przeciętna stopa procentowa: zobacz [[Przeciętna stopa procentowa]]
 
 ## Zobacz też
 [[Procent złożony]], [[Wzory do kolokwium]]

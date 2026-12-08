@@ -19,9 +19,9 @@ Przedmiot na Analityce Gospodarczej, hub w [[Studia]]. Z [[2026-10-25]]: za 2 ty
 3. [[Procent złożony]] - kapitalizacja zgodna, w podokresach, w nadokresach, ciągła, zadania z treścią
 4. [[Efektywna i równoważna stopa procentowa]] - stopa efektywna, równoważna, nominalna
 5. [[Renty]] - renty z dołu i z góry, fundusz emerytalny, renta wieczysta, renta uogólniona
-6. [[Wzory do kolokwium]] - wszystkie wzory na jednej stronie (PDF do wydruku: "Wzory - Matematyka finansowa.pdf")
+6. [[Przeciętna stopa procentowa]] - stała stopa zastępująca zmienne stopy, kapitalizacja prosta, złożona, ciągła
+7. [[Wzory do kolokwium]] - wszystkie wzory na jednej stronie (PDF do wydruku: "Wzory - Matematyka finansowa.pdf")
 
 ## Braki
 - Inflacja i stopa realna (próbny zestaw, zad. 7)
-- Przeciętna stopa procentowa (próbny zestaw, zad. 3 i 7c; zestaw "Przeciętna stopa, dyskonto" do przerobienia)
 - Dyskonto: weksle, dyskonto matematyczne i handlowe (zestaw "Przeciętna stopa, dyskonto", zad. 4-10)
