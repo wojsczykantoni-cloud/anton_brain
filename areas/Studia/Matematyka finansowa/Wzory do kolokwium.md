@@ -143,7 +143,7 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > | inflacja za `m` okresów (np. kwartał z 3 miesięcy, rok z 4 kwartałów) | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
 > | przeciętna inflacja za okres | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
 >
-> Zad. 7 próbnego: 7a `1,012^3 - 1`, 7b iloczyn czterech czynników kwartalnych minus 1 (IV kw. = 1,02), 7c `(q1*q2*q3*1,054)^(1/4) - 1` (`q_k` = czynnik kwartalny z miesięcznej `(1+i)^3`). Tak samo jak przeciętna stopa: czynniki się mnoży.
+> Zad. 7 próbnego: 7a `1,012^3 - 1`, 7b iloczyn czterech czynników kwartalnych minus 1 (IV kw.: `q4 = 1,02^3`), 7c `(q1*q2*q3*1,054)^(1/4) - 1` (`q_k` = czynnik kwartalny z miesięcznej `(1+i)^3`). Tak samo jak przeciętna stopa: czynniki się mnoży.
 
 > [!warning] 9. Pułapki i kolejność działań
 > 1. Najpierw okres: daty na `n` (reguła z polecenia), potem sprawdź jednostkę stopy (rok, półrocze, miesiąc).
