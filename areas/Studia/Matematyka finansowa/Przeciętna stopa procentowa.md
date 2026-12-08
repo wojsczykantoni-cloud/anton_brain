@@ -101,6 +101,7 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > | Fisher | `1 + r = (1+i)*(1+r_i)` |
 > | Stopa realna | `r_i = (r - i)/(1 + i)` |
 > | Inflacja | `i = (r - r_i)/(1 + r_i)` |
+> | Inflacja za kwartał z przeciętnej miesięcznej `i` | `(1+i)^3 - 1` (3 miesiące o tej samej inflacji) |
 > | Inflacja za m okresów | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
 > | Przeciętna inflacja | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
 

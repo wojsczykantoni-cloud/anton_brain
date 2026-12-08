@@ -140,6 +140,7 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > | Fisher | `1 + r = (1 + i)*(1 + r_i)` |
 > | stopa realna | `r_i = (r - i)/(1 + i)` |
 > | inflacja z nominalnej i realnej | `i = (r - r_i)/(1 + r_i)` |
+> | inflacja za kwartał z **przeciętnej miesięcznej** `i` (kwartał = 3 miesiące o tej samej inflacji `i`) | `(1+i)^3 - 1` |
 > | inflacja za `m` okresów (np. kwartał z 3 miesięcy, rok z 4 kwartałów) | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
 > | przeciętna inflacja za okres | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
 >
@@ -248,5 +249,6 @@ PDF do wydruku: "Wzory - Matematyka finansowa.pdf" (wrzuć obok tej notatki, nie
 > | Fisher | `1 + r = (1+i)*(1+r_i)` |
 > | Stopa realna | `r_i = (r - i)/(1 + i)` |
 > | Inflacja | `i = (r - r_i)/(1 + r_i)` |
+> | Inflacja za kwartał z przeciętnej miesięcznej `i` | `(1+i)^3 - 1` (3 miesiące o tej samej inflacji) |
 > | Inflacja za m okresów | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
 > | Przeciętna inflacja | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
