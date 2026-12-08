@@ -24,4 +24,4 @@ Przedmiot na Analityce Gospodarczej, hub w [[Studia]]. Z [[2026-10-25]]: za 2 ty
 8. [[Wzory do kolokwium]] - wszystkie wzory na jednej stronie (PDF do wydruku: "Wzory - Matematyka finansowa.pdf")
 
 ## Braki
-- Inflacja i stopa realna (próbny zestaw, zad. 7): wzory wyprowadzone, do potwierdzenia z wykładem
+- Inflacja (zad. 7 próbnego): wzory z wykładu w [[Wzory do kolokwium]], sekcja 8

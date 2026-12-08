@@ -8,7 +8,7 @@ created: 2026-11-02
 # Wzory do kolokwium
 Baza wszystkich wzorów z [[Matematyka finansowa]]. Na górze mapa, z czego korzystać, niżej wzory w sekcjach 1 do 8 i pułapki. Szczegóły i przykłady są w notatkach tematycznych.
 
-Kolory: **zielony** = wzory, **turkusowy** = jak ruszyć, **pomarańczowy** = pułapki, **żółty** = do potwierdzenia z wykładu.
+Kolory: **zielony** = wzory, **turkusowy** = jak ruszyć, **pomarańczowy** = pułapki, **żółty** = do potwierdzenia.
 
 Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w latach, `r` - stopa procentowa (z dołu), `d` - stopa dyskontowa (z góry), `m` - liczba kapitalizacji w roku, `I = Kn - K0` - odsetki.
 
@@ -94,7 +94,10 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > | w podokresach | `(1+r_sr/m)^(m*N) = (1+r1/m)^(m*n1) * (1+r2/m)^(m*n2) * ...` |
 > | ciągła | `delta_sr = (delta1*n1 + delta2*n2 + ...)/N`, `delta_i = LN(1 + r_i)` |
 >
-> Kroki: policz długości odcinków, zamień stopy roczne na stopy za okres kapitalizacji (`r/m`), zapisz równanie czynników, wyciągnij szukaną.
+> **Lewa strona = wzór "złożona z dołu" `(1+r_sr)^N`**, prawa = iloczyn `(1+r_j)^n_j`. Jednostka czasu = ta, w której jest "przeciętna" (kwartalna: `N` i `n_j` w kwartałach, stopy `r/4`).
+> Przykład zad. 3 próbnego: `(1+0,025)^14 = (1+r1/4)^4 * 1,02^4 * 1,0225^3 * 1,0275^3`.
+>
+> Kroki: jednostka czasu, długości odcinków w tej jednostce, stopy za jednostkę (`r/m`), równanie czynników, wyciągnij szukaną.
 
 > [!success] 6. Renty ([[Renty]])
 > `R` - rata, `r` - stopa za okres raty, `n` - liczba rat. Z góry = wzór z dołu razy `(1+r)`.
@@ -125,13 +128,22 @@ Oznaczenia: `K0` - kapitał początkowy, `Kn` - wartość końcowa, `n` - czas w
 > | weksel (dyskonto handlowe) | `K0 = Kn*(1 - n*d)`, `D = Kn*n*d`, `d = D/(Kn*n)` |
 > | stopa przychodów banku | `r = d/(1 - n*d)` |
 > | weksel z odsetkami prostymi | `Kn = K*(1 + n*r)`, potem `K0 = Kn*(1 - n*d)` |
+> | dyskonto matematyczne proste | `D = Kn*n*r/(1 + n*r)` |
+> | dyskonto handlowe: funkcja dyskonta | `d_H(n) = 1 - n*d` (`K0 = Kn*d_H(n)`) |
+> | dyskonto złożone z góry | `K0 = Kn*(1 - d)^n` |
 
-> [!question] 8. Inflacja i stopa realna (do potwierdzenia z wykładu)
-> Wzory wyprowadzone ze składania czynników, bez slajdów z wykładu:
-> - stopa za dłuższy okres z przeciętnej krótszego: `(1 + i)^k - 1`
-> - roczna z czterech kwartałów: `(1+i1)(1+i2)(1+i3)(1+i4) - 1`
-> - przeciętna kwartalna: `((1+i1)(1+i2)(1+i3)(1+i4))^(1/4) - 1`
-> - stopa realna z nominalnej `r` i inflacji `i`: `(1 + r)/(1 + i) - 1` (wzór standardowy)
+> [!success] 8. Inflacja i stopa realna (z wykładu)
+> `r` - stopa nominalna, `i` - inflacja, `r_i` - stopa realna.
+>
+> | Co | Wzór |
+> |---|---|
+> | Fisher | `1 + r = (1 + i)*(1 + r_i)` |
+> | stopa realna | `r_i = (r - i)/(1 + i)` |
+> | inflacja z nominalnej i realnej | `i = (r - r_i)/(1 + r_i)` |
+> | inflacja za `m` okresów (np. kwartał z 3 miesięcy, rok z 4 kwartałów) | `i(m) = (1+i1)*(1+i2)*...*(1+im) - 1` |
+> | przeciętna inflacja za okres | `i_sr = ((1+i1)*(1+i2)*...*(1+im))^(1/m) - 1` |
+>
+> Zad. 7 próbnego: 7a `1,012^3 - 1`, 7b iloczyn czterech czynników kwartalnych minus 1 (IV kw. = 1,02), 7c `(q1*q2*q3*1,054)^(1/4) - 1` (`q_k` = czynnik kwartalny z miesięcznej `(1+i)^3`). Tak samo jak przeciętna stopa: czynniki się mnoży.
 
 > [!warning] 9. Pułapki i kolejność działań
 > 1. Najpierw okres: daty na `n` (reguła z polecenia), potem sprawdź jednostkę stopy (rok, półrocze, miesiąc).

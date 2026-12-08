@@ -32,6 +32,9 @@ Kolory: **niebieski** = co to jest, **turkusowy** = jak zrobić zadanie, **zielo
 > | dyskonto handlowe | `D = Kn*n*d`, `d = D/(Kn*n)` |
 > | stopa przychodów banku (efektywna z `d`) | `r = d/(1 - n*d)` |
 > | weksel z odsetkami prostymi, potem dyskontowany | `Kn = K*(1 + n*r)`, potem `K0 = Kn*(1 - n*d)` |
+> | dyskonto matematyczne proste (z wykładu) | `D = Kn*n*r/(1 + n*r)` |
+> | funkcja dyskonta handlowego | `d_H(n) = 1 - n*d`, czyli `K0 = Kn*d_H(n)` |
+> | dyskonto złożone z góry | `K0 = Kn*(1 - d)^n` |
 
 > [!example] Przykłady z liczbami (zestaw "Przeciętna stopa, dyskonto", zad. 4-10)
 > | Zadanie | Podstawienie | Wynik |
